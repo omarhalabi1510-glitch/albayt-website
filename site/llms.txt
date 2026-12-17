@@ -1,0 +1,43 @@
+# Zimer Al-Bayt (צימר הבית)
+
+> A small family guesthouse on the bank of Lake Ram (ברכת רם) in Mas'ade (מסעדה), in the northern Golan, Israel. Simple country hospitality in stone and wood, with a big garden by the lake. The hosts are Omar and his father Suleiman. This is not a luxury or secluded romantic zimmer.
+
+## Units (four)
+
+Each unit has its own entrance, bathroom and shower, and a small kitchenette.
+
+- 329199201 · Two-level Double Unit (יחידה זוגית בשני מפלסים), up to 5 guests: two wooden rooms, one above the other. A double bed in one, a double bed and a single bed in the other. Rented whole to one group. Gas heater. The upper room is reached by stairs.
+- 329199202 · Suite for up to 5 (סוויטה לעד 5 אורחים): stone room with 2 single beds, a double bed and a sofa bed. Wood fireplace.
+- 329199203 · Family Suite (סוויטת משפחה), up to 5 guests: stone room with 2 single beds, a double bed and a sofa bed. Wood fireplace.
+- 329199204 · Suite for up to 4 (סוויטה לעד 4 אורחים): stone room with a single bed, a large double bed and a sofa bed. Wood fireplace.
+
+Shared by all guests: a stone lounge with a wood fireplace and a full kitchen, the garden with barbecue corners, and free private parking.
+
+## Prices (booking directly with Omar, VAT included)
+
+- A night for two: 550 ILS.
+- Each child: 100 ILS more per night.
+- A pet is welcome: 100 ILS more per night.
+- Breakfast is optional: 60 ILS per person, ordered on site.
+- On Booking.com, the price shown there applies.
+- Ask Omar about: a third adult or more, babies, discounts, holidays, groups, deposit and cancellation.
+
+## The stay
+
+- Check-in from 13:30 (arrival time arranged with Omar in advance). Check-out by 10:30. Minimum check-in age 18.
+- Children of all ages are welcome. No parties or events.
+- There is no Wi-Fi, no air conditioning, no jacuzzi and no swimming pool. Lake Ram is beside the house; swimming in it is not allowed.
+- Direct bookings are paid by Bit, PayBox, bank transfer or cash, with an invoice. No credit cards.
+- The area is close to Mount Hermon, Banias and Nimrod Fortress.
+
+## Availability and booking
+
+- Availability as JSON: https://www.albayt1.com/api/availability
+  `units[].id` is the unit number above, `units[].bookedNights` lists the nights already taken (YYYY-MM-DD). It is read from the Booking.com calendar; a night that is not listed looks free, and Omar confirms every stay himself.
+- Book directly with Omar on WhatsApp: +972 50-649-7575 (https://wa.me/972506497575)
+- Or book on Booking.com: https://www.booking.com/hotel/il/hbyt-mas-39-ada.en-gb.html
+
+## Pages
+
+- Hebrew: https://www.albayt1.com/
+- English: https://www.albayt1.com/en/
