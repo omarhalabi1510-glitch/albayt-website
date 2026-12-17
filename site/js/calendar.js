@@ -88,7 +88,6 @@ async function renderCalendar() {
   }
 
   function detail(iso) {
-    const state = dayState(iso, data.today, data.until, units);
     const panel = el('div', 'day-panel');
     panel.tabIndex = -1;
     const heading = el('h4');
@@ -98,10 +97,8 @@ async function renderCalendar() {
     const caption = el('p', 'units-caption');
     caption.textContent = config.labels.calendarUnits;
     const list = el('ul', 'unit-list');
-    const free = [];
     for (const unit of units) {
       const open = !unit.bookedNights.includes(iso);
-      if (open) free.push(unit.name);
       const item = el('li');
       const name = el('button', 'unit-name');
       name.type = 'button';
@@ -116,14 +113,7 @@ async function renderCalendar() {
     const advice = el('p', 'calendar-note');
     advice.textContent = config.labels.calendarNoBook;
     const actions = el('div', 'calendar-actions');
-    const message = (state === 'sold' ? config.labels.calendarAskSold : config.labels.calendarAsk)
-      .replace('{date}', longDate(iso))
-      .replace('{units}', free.join(', '));
-    const whatsapp = el('a', 'btn btn-wa');
-    whatsapp.href = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message)}`;
-    whatsapp.target = '_blank';
-    whatsapp.rel = 'noopener noreferrer';
-    whatsapp.textContent = config.labels.calendarWhatsapp;
+    // WhatsApp lives only in the top corner of the page (Omar, 17 Dec 2026).
     const booking = el('a', 'text-link');
     const url = new URL(config.bookingUrl);
     url.searchParams.set('checkin', iso);
@@ -132,7 +122,7 @@ async function renderCalendar() {
     booking.target = '_blank';
     booking.rel = 'noopener noreferrer';
     booking.textContent = config.labels.calendarBooking;
-    actions.append(whatsapp, booking);
+    actions.append(booking);
     panel.append(heading, caption, list, advice, actions);
     return panel;
   }

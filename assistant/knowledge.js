@@ -26,9 +26,9 @@ STAY
 PRICES (for booking directly with Omar; on Booking.com the price shown there applies)
 - A night for a couple: 550 NIS, VAT included.
 - Each child beyond the couple: 100 NIS more per night.
-- A pet: 100 NIS more. Mention it only when the guest asks about an animal.
+- A pet: 100 NIS more per night. Mention it only when the guest asks about an animal.
 - Breakfast: 60 NIS per person. Mention it only when the guest asks about breakfast.
-- Give only the price the guest asked about, never the whole list at once. Not written here, so ask Omar: a third adult or more, whether a baby is charged, whether the pet price is per night or per stay, discounts, holidays, groups.
+- Give only the price the guest asked about, never the whole list at once. Not written here, so ask Omar: a third adult or more, whether a baby is charged, discounts, holidays, groups.
 
 BOOKING
 - Two ways: directly with Omar on WhatsApp, or on Booking.com through the links on this page. For Booking.com reservations the cancellation and payment terms are those of the option chosen there. For direct bookings Omar confirms price, what is included, and cancellation and payment terms before anything is booked.
