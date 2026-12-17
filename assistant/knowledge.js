@@ -1,5 +1,6 @@
 // What the assistant may state. PUBLIC FILE: the repository is public, so no guest names,
 // phone numbers, quotes from private chats, or prices Omar has not approved for publication.
+// The PRICES below Omar gave for the assistant on 17 Dec 2026.
 
 // Source: the live site (content/*.json and site/index.html, read 16 Dec 2026).
 export const FACTS = `
@@ -18,9 +19,16 @@ UNITS (four)
 STAY
 - Check-in 13:30 to 00:00, arrival time arranged with Omar in advance. Check-out 06:30 to 10:30. Minimum check-in age 18.
 - Children of all ages welcome. A baby cot: ask Omar. No extra beds; an extra mattress on the floor: ask Omar. Guests aged 18 and over count as adults.
-- Pets are not accepted as a rule. A guest who asks about a dog is sent to Omar, who decides. No parties or events.
-- Breakfast is available on site, see the answers below. Price, and whether it is included: ask Omar.
+- A pet may come, see PRICES. No parties or events.
+- Breakfast is not included. It can always be ordered on site, see PRICES and the answers below.
 - Nearby: Lake Ram, Mount Hermon, Banias, Nimrod Fortress. Opening hours and access change, so guests should check before going.
+
+PRICES (for booking directly with Omar; on Booking.com the price shown there applies)
+- A night for a couple: 550 NIS, VAT included.
+- Each child beyond the couple: 100 NIS more per night.
+- A pet: 100 NIS more. Mention it only when the guest asks about an animal.
+- Breakfast: 60 NIS per person. Mention it only when the guest asks about breakfast.
+- Give only the price the guest asked about, never the whole list at once. Not written here, so ask Omar: a third adult or more, whether a baby is charged, whether the pet price is per night or per stay, discounts, holidays, groups.
 
 BOOKING
 - Two ways: directly with Omar on WhatsApp, or on Booking.com through the links on this page. For Booking.com reservations the cancellation and payment terms are those of the option chosen there. For direct bookings Omar confirms price, what is included, and cancellation and payment terms before anything is booked.
@@ -28,7 +36,7 @@ BOOKING
 
 // ON TRIAL, NOT YET APPROVED FOR PUBLICATION. Written from Omar's own WhatsApp answers to guests (2024 to Feb 2026)
 // and loaded on 16 Dec 2026 for him to try locally. Where those answers disagree with the live site and he has not
-// decided yet (check-out hour, dogs, cot, mattresses, beds in the suite for 4, breakfast price), the site's version
+// decided yet (check-out hour, cot, mattresses, beds in the suite for 4), the site's version
 // stays or the question goes to him.
 export const OWNER_NOTES = `
 - There is no Wi-Fi, no air conditioning and no jacuzzi. Guests should not count on a TV.
@@ -70,4 +78,4 @@ export const ANSWERS = [
 ];
 
 // Questions that always go to Omar.
-export const ASK_OMAR = 'prices, discounts, deposits, cancellation for direct bookings, breakfast price, a dog, a baby cot or extra mattress, accessibility beyond what is written, Shabbat or kashrut arrangements, early arrival, late arrival or late check-out, groups larger than the free units, the security situation, a safe room or shelter (ממ"ד, מקלט), and anything not written above';
+export const ASK_OMAR = 'any price not written in PRICES, discounts, deposits, cancellation for direct bookings, a baby cot or extra mattress, accessibility beyond what is written, Shabbat or kashrut arrangements, early arrival, late arrival or late check-out, groups larger than the free units, the security situation, a safe room or shelter (ממ"ד, מקלט), and anything not written above';

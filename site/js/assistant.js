@@ -1,7 +1,6 @@
 const en = document.documentElement.lang === 'en';
 const T = en ? {
   chat: 'Chat', chatMore: ' with the website assistant', title: 'Ask about your stay', close: 'Close',
-  about: 'Automatic assistant. Omar confirms every stay and price himself.',
   hello: 'Hello! Which dates are you thinking of, and how many of you are coming? I can check what looks free.',
   chips: ['Is there room this weekend?', 'Which unit suits a couple with two children?', 'How much is a night?'],
   label: 'Your message', placeholder: 'Write here', send: 'Send', busy: 'Checking',
@@ -12,7 +11,6 @@ const T = en ? {
   photos: 'Photos', enlarge: 'Enlarge photo', previous: 'Previous photo', next: 'Next photo',
 } : {
   chat: 'צ׳אט', chatMore: ' עם העוזר של האתר', title: 'שואלים על השהייה', close: 'סגירה',
-  about: 'עוזר אוטומטי. כל הזמנה וכל מחיר מאושרים על ידי עומר.',
   hello: 'שלום! על אילו תאריכים חשבתם, וכמה תהיו? אפשר לבדוק כאן מה נראה פנוי.',
   chips: ['יש מקום בסוף השבוע הקרוב?', 'מה מתאים לזוג עם שני ילדים?', 'כמה עולה לילה?'],
   label: 'ההודעה שלכם', placeholder: 'כותבים כאן', send: 'שליחה', busy: 'בודק',
@@ -38,8 +36,8 @@ const input = el('textarea', {id: 'as-input', rows: 1, maxLength: 600, placehold
 const send = el('button', {type: 'submit', className: 'as-send', textContent: T.send});
 const form = el('form', {className: 'as-form'}, el('label', {htmlFor: 'as-input', className: 'as-hidden', textContent: T.label}), input, send);
 const closeButton = el('button', {type: 'button', className: 'as-close', 'aria-label': T.close, textContent: '×'});
-const panel = el('dialog', {className: 'as-panel', 'aria-labelledby': 'as-title', 'aria-describedby': 'as-about'},
-  el('header', {className: 'as-head'}, el('div', {}, el('h2', {id: 'as-title', textContent: T.title}), el('p', {id: 'as-about', textContent: T.about})), closeButton),
+const panel = el('dialog', {className: 'as-panel', 'aria-labelledby': 'as-title'},
+  el('header', {className: 'as-head'}, el('h2', {id: 'as-title', textContent: T.title}), closeButton),
   log, form);
 const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5h16v11H11l-4.5 4v-4H4z"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 9h8M8 12h5"/></svg>';
 // One bar only, at the top: the chat button sits in the header beside the WhatsApp button (Omar, 17 Dec 2026).

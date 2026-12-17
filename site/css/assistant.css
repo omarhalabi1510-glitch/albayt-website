@@ -11,9 +11,8 @@
 .as-panel:not(:modal) { position: fixed; z-index: 46; inset: auto; inset-block-start: calc(var(--header) + 12px); inset-inline-end: 24px; inline-size: 400px; block-size: min(620px, calc(100dvh - var(--header) - 36px)); border: 1px solid var(--hair); box-shadow: 0 24px 60px -18px oklch(20% 0.02 60 / .5); }
 .as-panel:modal { position: fixed; inset-block: var(--as-top, 0) auto; inset-inline: 0; inline-size: 100%; max-inline-size: none; block-size: var(--as-height, 100dvh); max-block-size: none; overscroll-behavior: contain; }
 .as-panel::backdrop { background: var(--paper); overflow: hidden; overscroll-behavior: contain; }
-.as-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1rem 1.1rem .9rem; background: var(--night); color: var(--on-night); }
+.as-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.1rem .9rem; background: var(--night); color: var(--on-night); }
 .as-head h2 { margin: 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 400; line-height: 1.15; }
-.as-head p { margin: .3rem 0 0; font-size: .9rem; line-height: 1.4; }
 .as-close { --focus: var(--gold); flex: none; inline-size: 44px; block-size: 44px; margin: -.4rem; border: 0; background: none; font-size: 1.7rem; line-height: 1; cursor: pointer; }
 .as-log { border-block-end: 1px solid var(--hair); flex: 1; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: .7rem; padding: 1.1rem; }
 .as-log:focus-visible { outline-offset: -3px; }
