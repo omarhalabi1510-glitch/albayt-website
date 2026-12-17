@@ -22,7 +22,7 @@ export const TOOLS = [
   },
   {
     name: 'offer_whatsapp',
-    description: 'Fill the always-visible WhatsApp button with a ready message to Omar. Use null or an empty list for anything the guest did not say.',
+    description: 'Put a ready message to Omar into the WhatsApp button at the top of the page. Use null or an empty list for anything the guest did not say.',
     strict: true,
     input_schema: {
       type: 'object', additionalProperties: false,

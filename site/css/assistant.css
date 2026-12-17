@@ -34,10 +34,9 @@
 .as-chips { display: grid; justify-items: start; gap: .5rem; }
 .as-chips button { min-block-size: 44px; padding: .45rem .9rem; border: 1px solid var(--lake); background: none; color: var(--lake); text-align: start; cursor: pointer; }
 .as-chips button:hover { background: var(--paper-2); }
-.as-wa { flex: none; margin: .7rem 1.1rem; }
 .as-wait { margin: 0; color: var(--muted); }
 .as-wait::after { content: "…"; }
-.as-form { display: flex; align-items: end; gap: .5rem; padding: 0 1.1rem max(.8rem, env(safe-area-inset-bottom)); }
+.as-form { display: flex; align-items: end; gap: .5rem; padding: .8rem 1.1rem max(.8rem, env(safe-area-inset-bottom)); }
 /* 16px or more, or iOS zooms the page when the field is focused */
 .as-form textarea { flex: 1; min-inline-size: 0; min-block-size: 48px; padding: .6rem .75rem; resize: none; border: 1px solid var(--stone); border-radius: 0; background: white; color: var(--ink); font: inherit; font-size: 1.0625rem; line-height: 1.5; }
 .as-send { min-block-size: 48px; padding-inline: 1.1rem; border: 0; background: var(--lake); color: white; font-weight: 600; cursor: pointer; }
