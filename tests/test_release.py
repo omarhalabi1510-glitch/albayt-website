@@ -34,6 +34,13 @@ class ReleaseTests(unittest.TestCase):
                 if target.is_dir():target=target/'index.html'
                 self.assertTrue(target.is_file(),f'{name}: {ref}')
 
+    def test_scripts_and_styles_carry_a_content_version(self):
+        for name in ['index.html','en/index.html']:
+            text=(self.output/name).read_text()
+            self.assertRegex(text,r'src="/js/assistant\.js\?v=[0-9a-f]{10}"')
+            self.assertRegex(text,r'href="/css/assistant\.css\?v=[0-9a-f]{10}"')
+        self.assertNotIn('?v=',(ROOT/'site/index.html').read_text())
+
     def test_calendar_uses_same_origin_api_without_tokens(self):
         cal=(self.output/'js/calendar.js').read_text()
         self.assertIn("'/api/availability'",cal)

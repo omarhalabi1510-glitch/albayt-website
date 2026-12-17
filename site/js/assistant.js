@@ -51,13 +51,15 @@ const actions = document.querySelector('.mast-actions');
 actions?.insertBefore(launcher, actions.querySelector('.mast-wa'));
 
 const narrow = matchMedia('(max-width: 899px)');
+const touch = matchMedia('(pointer: coarse)');
 function open() {
   if (panel.open) return;
   // Phones: full-screen modal. Larger screens: a side panel that leaves the page usable.
   if (narrow.matches) panel.showModal(); else panel.show();
   if (!log.childElementCount) start();
   fit();
-  input.focus();
+  // On a touch screen the keyboard would jump up over the welcome at once; the guest taps the box when ready.
+  if (!touch.matches) input.focus();
 }
 launcher.addEventListener('click', open);
 closeButton.addEventListener('click', () => panel.close());
