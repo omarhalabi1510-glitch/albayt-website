@@ -2,8 +2,8 @@ import {loadAvailability} from '../../js/availability.js';
 import {anthropicModel} from '../../assistant/anthropic.js';
 import {handleChat} from '../../assistant/http.js';
 
-// Without ANTHROPIC_API_KEY this answers 503, and the page offers WhatsApp instead. The key is set for
-// preview deployments only until Omar decides. Before production: a rate-limiting rule on /api/chat.
+// Without ANTHROPIC_API_KEY this answers 503, and the page offers WhatsApp instead. The key is a Cloudflare
+// secret of the Pages project, and the Claude account behind it has prepaid credit only, which caps the spend.
 export async function onRequestPost({request, env}) {
   return handleChat({
     request,
