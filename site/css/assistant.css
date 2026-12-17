@@ -1,0 +1,44 @@
+.as-launch { display: none; }
+.as-bar { cursor: pointer; }
+@media (min-width: 900px) {
+  .as-launch { position: fixed; z-index: 45; inset-block-end: 24px; inset-inline-end: 24px; display: inline-flex; align-items: center; gap: .6em; min-block-size: 52px; padding: .6em 1.2em; border: 0; background: var(--lake); color: white; font-weight: 600; cursor: pointer; box-shadow: 0 12px 30px -10px oklch(20% 0.02 60 / .5); }
+  .as-launch:hover { background: color-mix(in oklch, var(--lake), black 14%); }
+}
+.as-panel { --focus: var(--lake); padding: 0; border: 0; margin: 0; color: var(--ink); background: var(--paper); flex-direction: column; overflow: hidden; }
+.as-panel[open] { display: flex; }
+.as-panel:not(:modal) { position: fixed; z-index: 46; inset: auto; inset-block-end: 24px; inset-inline-end: 24px; inline-size: 400px; block-size: min(620px, calc(100dvh - var(--header) - 48px)); border: 1px solid var(--hair); box-shadow: 0 24px 60px -18px oklch(20% 0.02 60 / .5); }
+.as-panel:modal { position: fixed; inset-block: var(--as-top, 0) auto; inset-inline: 0; inline-size: 100%; max-inline-size: none; block-size: var(--as-height, 100dvh); max-block-size: none; overscroll-behavior: contain; }
+.as-panel::backdrop { background: var(--paper); overflow: hidden; overscroll-behavior: contain; }
+.as-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1rem 1.1rem .9rem; background: var(--night); color: var(--on-night); }
+.as-head h2 { margin: 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 400; line-height: 1.15; }
+.as-head p { margin: .3rem 0 0; font-size: .9rem; line-height: 1.4; }
+.as-close { --focus: var(--gold); flex: none; inline-size: 44px; block-size: 44px; margin: -.4rem; border: 0; background: none; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.as-log { border-block-end: 1px solid var(--hair); flex: 1; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: .7rem; padding: 1.1rem; }
+.as-log:focus-visible { outline-offset: -3px; }
+.as-msg { max-inline-size: 86%; }
+.as-msg p { margin: 0; padding: .6rem .85rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+.as-assistant { align-self: start; }
+.as-assistant p { background: var(--paper-2); }
+.as-user { align-self: end; }
+.as-user p { background: var(--lake); color: white; }
+.as-error p { background: none; border: 1px solid var(--sold); }
+.as-photos { display: grid; gap: .8rem; }
+.as-photos figure { margin: 0; }
+.as-photos figcaption { margin-block-end: .35rem; font-size: .9rem; font-weight: 600; }
+.as-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.as-grid button { padding: 0; border: 0; background: var(--paper-2); cursor: zoom-in; }
+.as-grid button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.as-grid img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.as-chips { display: grid; justify-items: start; gap: .5rem; }
+.as-chips button { min-block-size: 44px; padding: .45rem .9rem; border: 1px solid var(--lake); background: none; color: var(--lake); text-align: start; cursor: pointer; }
+.as-chips button:hover { background: var(--paper-2); }
+.as-wa { flex: none; margin: .7rem 1.1rem; }
+.as-wait { margin: 0; color: var(--muted); }
+.as-wait::after { content: "…"; }
+.as-form { display: flex; align-items: end; gap: .5rem; padding: 0 1.1rem max(.8rem, env(safe-area-inset-bottom)); }
+/* 16px or more, or iOS zooms the page when the field is focused */
+.as-form textarea { flex: 1; min-inline-size: 0; min-block-size: 48px; padding: .6rem .75rem; resize: none; border: 1px solid var(--stone); border-radius: 0; background: white; color: var(--ink); font: inherit; font-size: 1.0625rem; line-height: 1.5; }
+.as-send { min-block-size: 48px; padding-inline: 1.1rem; border: 0; background: var(--lake); color: white; font-weight: 600; cursor: pointer; }
+.as-send:disabled { opacity: .55; cursor: default; }
+.as-privacy { margin: 0; color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+.as-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
