@@ -26,9 +26,8 @@ export const TOOLS = [
     strict: true,
     input_schema: {
       type: 'object', additionalProperties: false,
-      required: ['language', 'check_in', 'check_out', 'adults', 'children_ages', 'unit_id', 'note'],
+      required: ['check_in', 'check_out', 'adults', 'children_ages', 'unit_id', 'note'],
       properties: {
-        language: {type: 'string', enum: ['he', 'en', 'ar'], description: 'The language the guest writes in'},
         check_in: {...nullable({type: 'string'}), description: 'YYYY-MM-DD'},
         check_out: {...nullable({type: 'string'}), description: 'YYYY-MM-DD'},
         adults: nullable({type: 'integer'}),
@@ -43,9 +42,8 @@ export const TOOLS = [
     description: 'Show real photos of the place inside the chat, under your reply. Name up to four albums. Returns what each photo shows.',
     strict: true,
     input_schema: {
-      type: 'object', additionalProperties: false, required: ['language', 'albums'],
+      type: 'object', additionalProperties: false, required: ['albums'],
       properties: {
-        language: {type: 'string', enum: ['he', 'en', 'ar'], description: 'The language the guest writes in'},
         albums: {type: 'array', items: {type: 'string', enum: Object.keys(ALBUMS)}},
       },
     },
@@ -74,10 +72,12 @@ export function readTurns(body) {
 
 export async function runChat({body, loadData, callModel}) {
   const messages = readTurns(body);
+  // Omar's choice: replies, the WhatsApp message and photo captions follow the page, not the guest's language.
+  const language = body.page === 'en' ? 'en' : 'he';
   const data = await loadData();
   const system = [
     {type: 'text', text: SYSTEM, cache_control: {type: 'ephemeral'}},
-    {type: 'text', text: today(data, body.page === 'en' ? 'en' : 'he')},
+    {type: 'text', text: today(data, language)},
   ];
   let whatsapp = null;
   let photos = [];
@@ -86,7 +86,7 @@ export async function runChat({body, loadData, callModel}) {
     if (response.stop_reason === 'refusal') throw new ChatError('refused', 502);
     if (response.stop_reason === 'tool_use') {
       const results = response.content.filter(block => block.type === 'tool_use').map(block => {
-        const output = runTool(block, data);
+        const output = runTool(block, data, language);
         if (output.whatsapp) whatsapp = output.whatsapp;
         if (output.photos) photos = output.photos;
         return {type: 'tool_result', tool_use_id: block.id, content: JSON.stringify(output.result), ...(output.error ? {is_error: true} : {})};
@@ -101,17 +101,17 @@ export async function runChat({body, loadData, callModel}) {
   throw new ChatError('incomplete', 502);
 }
 
-function runTool({name, input}, data) {
+function runTool({name, input}, data, language) {
   if (name === 'check_availability') {
     const result = checkStay(input ?? {}, data);
     return {result, error: !result.ok};
   }
   if (name === 'offer_whatsapp') {
-    const whatsapp = buildWhatsapp(input ?? {}, data);
+    const whatsapp = buildWhatsapp({...input, language}, data);
     return {whatsapp, result: {shown: true, message: whatsapp.text}};
   }
   if (name === 'show_photos') {
-    const photos = pickPhotos(input ?? {});
+    const photos = pickPhotos({...input, language});
     if (!photos.length) return {result: {error: 'no_such_album'}, error: true};
     return {photos, result: {shown: photos.map(album => ({album: album.title, photos: album.photos.map(item => item.alt)}))}};
   }

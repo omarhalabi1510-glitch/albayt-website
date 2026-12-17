@@ -84,6 +84,24 @@ test('the tool loop runs the real check and returns the reply with its button', 
   assert.deepEqual(seen[1].messages[1].content[0], {type: 'thinking', thinking: '', signature: 's'});
   assert.equal(JSON.parse(seen[1].messages[2].content[0].content).group_can_fit, true);
 });
+test('the page decides the language of the button and the photo captions', async () => {
+  const run = (page, input) => {
+    const steps = [
+      {stop_reason: 'tool_use', content: [
+        {type: 'tool_use', id: 'w', name: 'offer_whatsapp', input: {language: 'ar', check_in: null, check_out: null, adults: 2, children_ages: [], unit_id: null, note: null}},
+        {type: 'tool_use', id: 'p', name: 'show_photos', input: {language: 'ar', albums: ['lobby']}},
+      ]},
+      {stop_reason: 'end_turn', content: [{type: 'text', text: 'ok'}]},
+    ];
+    return runChat({body: {page, messages: [{role: 'user', text: input}]}, loadData: async () => data, callModel: async () => steps.shift()});
+  };
+  const he = await run(undefined, 'مرحبا، بدي اشوف اللوبي');
+  assert.ok(he.whatsapp.text.startsWith(OPENING.he));
+  assert.equal(he.photos[0].title, pickPhotos({language: 'he', albums: ['lobby']})[0].title);
+  const en = await run('en', 'مرحبا');
+  assert.ok(en.whatsapp.text.startsWith(OPENING.en));
+  assert.equal(en.photos[0].title, pickPhotos({language: 'en', albums: ['lobby']})[0].title);
+});
 test('a model that never finishes is stopped', async () => {
   let calls = 0;
   const callModel = async () => {calls += 1; return {stop_reason: 'tool_use', content: [{type: 'tool_use', id: 'x', name: 'nope', input: {}}]};};
