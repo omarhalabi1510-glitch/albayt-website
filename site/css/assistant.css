@@ -1,12 +1,14 @@
-.as-launch { display: none; }
-.as-bar { cursor: pointer; }
-@media (min-width: 900px) {
-  .as-launch { position: fixed; z-index: 45; inset-block-end: 24px; inset-inline-end: 24px; display: inline-flex; align-items: center; gap: .6em; min-block-size: 52px; padding: .6em 1.2em; border: 0; background: var(--lake); color: white; font-weight: 600; cursor: pointer; box-shadow: 0 12px 30px -10px oklch(20% 0.02 60 / .5); }
-  .as-launch:hover { background: color-mix(in oklch, var(--lake), black 14%); }
-}
+/* The chat button in the top bar: gold, so it reads apart from the green WhatsApp button, on the photo and on paper. */
+.as-top { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-block-size: 44px; padding: .35em .9em; border: 0; background: var(--gold); color: var(--ink); font: inherit; font-weight: 700; line-height: 1; cursor: pointer; }
+.as-top:hover { background: color-mix(in oklch, var(--gold), black 10%); }
+.as-top svg { flex: none; }
+@media (min-width: 900px) { .as-top { min-block-size: 42px; } }
+/* Phones: the bar must hold the name, EN, chat, WhatsApp and the menu without spilling over. */
+@media (max-width: 460px) { .mast-actions { gap: .35rem; } .as-top { padding-inline: .65em; } .masthead .brand span { display: none; } }
+@media (max-width: 359px) { .as-top span:not(.as-hidden) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .as-top { inline-size: 44px; padding: 0; } }
 .as-panel { --focus: var(--lake); padding: 0; border: 0; margin: 0; color: var(--ink); background: var(--paper); flex-direction: column; overflow: hidden; }
 .as-panel[open] { display: flex; }
-.as-panel:not(:modal) { position: fixed; z-index: 46; inset: auto; inset-block-end: 24px; inset-inline-end: 24px; inline-size: 400px; block-size: min(620px, calc(100dvh - var(--header) - 48px)); border: 1px solid var(--hair); box-shadow: 0 24px 60px -18px oklch(20% 0.02 60 / .5); }
+.as-panel:not(:modal) { position: fixed; z-index: 46; inset: auto; inset-block-start: calc(var(--header) + 12px); inset-inline-end: 24px; inline-size: 400px; block-size: min(620px, calc(100dvh - var(--header) - 36px)); border: 1px solid var(--hair); box-shadow: 0 24px 60px -18px oklch(20% 0.02 60 / .5); }
 .as-panel:modal { position: fixed; inset-block: var(--as-top, 0) auto; inset-inline: 0; inline-size: 100%; max-inline-size: none; block-size: var(--as-height, 100dvh); max-block-size: none; overscroll-behavior: contain; }
 .as-panel::backdrop { background: var(--paper); overflow: hidden; overscroll-behavior: contain; }
 .as-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1rem 1.1rem .9rem; background: var(--night); color: var(--on-night); }

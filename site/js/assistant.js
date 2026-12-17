@@ -1,6 +1,6 @@
 const en = document.documentElement.lang === 'en';
 const T = en ? {
-  open: 'Check dates & ask', openShort: 'Ask the website assistant', title: 'Ask about your stay', close: 'Close',
+  chat: 'Chat', chatMore: ' with the website assistant', title: 'Ask about your stay', close: 'Close',
   about: 'Automatic assistant. Omar confirms every stay and price himself.',
   hello: 'Hello! Which dates are you thinking of, and how many of you are coming? I can check what looks free.',
   chips: ['Is there room this weekend?', 'Which unit suits a couple with two children?', 'How much is a night?'],
@@ -11,7 +11,7 @@ const T = en ? {
   fallback: 'Hello, I am writing from the Al-Bayt website. I would like to ask about a stay.', you: 'You', bot: 'Assistant',
   photos: 'Photos', enlarge: 'Enlarge photo', previous: 'Previous photo', next: 'Next photo',
 } : {
-  open: 'לבדוק תאריכים ולשאול', openShort: 'שאלה לעוזר של האתר', title: 'שואלים על השהייה', close: 'סגירה',
+  chat: 'צ׳אט', chatMore: ' עם העוזר של האתר', title: 'שואלים על השהייה', close: 'סגירה',
   about: 'עוזר אוטומטי. כל הזמנה וכל מחיר מאושרים על ידי עומר.',
   hello: 'שלום! על אילו תאריכים חשבתם, וכמה תהיו? אפשר לבדוק כאן מה נראה פנוי.',
   chips: ['יש מקום בסוף השבוע הקרוב?', 'מה מתאים לזוג עם שני ילדים?', 'כמה עולה לילה?'],
@@ -43,15 +43,15 @@ const panel = el('dialog', {className: 'as-panel', 'aria-labelledby': 'as-title'
   el('header', {className: 'as-head'}, el('div', {}, el('h2', {id: 'as-title', textContent: T.title}), el('p', {id: 'as-about', textContent: T.about})), closeButton),
   log, whatsapp, form);
 const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5h16v11H11l-4.5 4v-4H4z"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 9h8M8 12h5"/></svg>';
-const launcher = el('button', {type: 'button', className: 'as-launch'});
-launcher.innerHTML = `${ICON}<span></span>`;
-launcher.lastChild.textContent = T.open;
-const barButton = el('button', {type: 'button', className: 'sticky-call as-bar', 'aria-label': T.openShort});
-barButton.innerHTML = ICON;
+// One bar only, at the top: the chat button sits in the header beside the WhatsApp button (Omar, 17 Dec 2026).
+// The visible word starts the button's name, so voice control finds it by what it shows.
+const launcher = el('button', {type: 'button', className: 'as-top', 'aria-haspopup': 'dialog'});
+launcher.innerHTML = ICON;
+launcher.append(el('span', {textContent: T.chat}), el('span', {className: 'as-hidden', textContent: T.chatMore}));
 
-document.body.append(launcher, panel);
-// On phones the site already has a fixed contact bar; the assistant joins it instead of covering it.
-document.querySelector('.sticky-cta')?.append(barButton);
+document.body.append(panel);
+const actions = document.querySelector('.mast-actions');
+actions?.insertBefore(launcher, actions.querySelector('.mast-wa'));
 
 const narrow = matchMedia('(max-width: 899px)');
 function open() {
@@ -63,7 +63,6 @@ function open() {
   input.focus();
 }
 launcher.addEventListener('click', open);
-barButton.addEventListener('click', open);
 closeButton.addEventListener('click', () => panel.close());
 // A modal closes on Esc by itself; a panel opened with show() does not.
 panel.addEventListener('keydown', event => {if (event.key === 'Escape' && !panel.matches(':modal')) panel.close();});
