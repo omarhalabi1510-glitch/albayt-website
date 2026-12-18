@@ -14,9 +14,9 @@ jobs:
         run: python3 scripts/refresh_rating.py
       - name: Keep the snapshot when it changed
         run: |
-          git diff --quiet -- content/property.json && exit 0
+          git diff --quiet -- content/property.json site/index.html site/en/index.html && exit 0
           git config user.name "albayt-rating"
           git config user.email "actions@github.com"
-          git add content/property.json
+          git add content/property.json site/index.html site/en/index.html
           git commit -m "Update the Booking guest rating snapshot"
           git push

@@ -1,4 +1,4 @@
-import {freshRating} from './rating.js';
+import {validRating} from './rating.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const rtl = document.documentElement.dir === 'rtl';
@@ -17,7 +17,7 @@ nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(
 addEventListener('keydown', event => { if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); } });
 addEventListener('scroll', solid, {passive: true}); solid();
 
-// --- Guest rating (dated, hidden when stale) ---------------------------------
+// --- Guest rating: a badge in the first screen and the dated score lower down ---
 let rating;
 try { rating = JSON.parse(document.querySelector('#rating-data').textContent); } catch { /* keep static link */ }
 function renderRating() {
@@ -25,7 +25,16 @@ function renderRating() {
   document.querySelectorAll('[data-rating]').forEach(container => {
     const link = document.createElement('a');
     link.href = rating.sourceUrl; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    if (freshRating(rating)) {
+    if (validRating(rating) && container.dataset.rating === 'hero') {
+      const score = document.createElement('bdi'); score.className = 'score'; score.textContent = rating.score.toFixed(1);
+      const words = document.createElement('span'); words.className = 'rating-copy';
+      // Booking's own word for 9.0 to 9.4, where the page has one; otherwise "out of 10".
+      const band = rating.score >= 9 && rating.score < 9.5 && rating.labels.ratingWord9 ? rating.labels.ratingWord9 : rating.labels.ratingOut;
+      const line = document.createElement('span'); line.className = 'rating-line';
+      line.textContent = `${band} · ${rating.labels.ratingBased.replace('{count}', rating.reviewCount)}`;
+      const more = document.createElement('span'); more.className = 'rating-more'; more.textContent = rating.labels.ratingRead;
+      words.append(line, more); link.append(score, words);
+    } else if (validRating(rating)) {
       const score = document.createElement('bdi'); score.className = 'score'; score.textContent = rating.score.toFixed(1);
       const words = document.createElement('span'); words.className = 'rating-copy';
       const description = document.createElement('span');
